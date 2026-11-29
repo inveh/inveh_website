@@ -67,10 +67,13 @@ const goToProduct = (sku: string) => {
 
           <div class="product-info">
             <h3 class="product-title">{{ product.model_name }}</h3>
-            <p class="product-price" v-if="product.model_price > 0">
-              <span v-if="product.discount > 0" class="original-price">Rs. {{ product.model_price }}</span>
-              <span class="selling-price">Rs. {{ product.model_price - (product.discount || 0) }}</span>
-            </p>
+            <div class="product-meta">
+              <p class="product-sku">SKU: {{ product.model_num }}</p>
+              <p class="product-price" v-if="product.model_price > 0">
+                <span v-if="product.discount > 0" class="original-price">Rs. {{ product.model_price }}</span>
+                <span class="selling-price">Rs. {{ product.model_price - (product.discount || 0) }}</span>
+              </p>
+            </div>
           </div>
         </article>
       </template>
@@ -290,6 +293,24 @@ const goToProduct = (sku: string) => {
   text-transform: uppercase;
   margin: 0 0 0.5rem 0;
   letter-spacing: 0.5px;
+}
+
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.product-sku {
+  color: #777;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
 }
 
 .product-price {
