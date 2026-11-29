@@ -29,26 +29,15 @@ onUnmounted(() => {
     <header class="site-header" :class="{ 'is-scrolled': isScrolled || $route.path !== '/' }">
       <div class="wrap header-inner">
         <nav class="desktop-nav" aria-label="Main navigation">
+          <router-link to="/#top">Home</router-link>
+          <router-link to="/#about">About us</router-link>
           <router-link to="/#collection">Shop</router-link>
           <router-link to="/#projects">Projects</router-link>
-          <router-link to="/#contact">Enquire</router-link>
+          <router-link to="/#contact">Contact</router-link>
         </nav>
 
         <router-link to="/" class="brand-logo" aria-label="Inveh home">
-          <svg class="brand-mark" viewBox="0 0 100 60" fill="currentColor" aria-hidden="true">
-            <polygon points="50,4 47,19 53,19" />
-            <polygon points="34,7 37,21 43,19" />
-            <polygon points="66,7 57,19 63,21" />
-            <polygon points="20,16 31,26 35,21" />
-            <polygon points="80,16 65,21 69,26" />
-            <polygon points="11,29 28,34 30,28" />
-            <polygon points="89,29 70,28 72,34" />
-            <polygon points="18,43 31,40 29,34" />
-            <polygon points="82,43 71,34 69,40" />
-            <rect x="18" y="50" width="64" height="3.2" />
-            <rect x="36" y="56" width="28" height="3.2" />
-          </svg>
-          <span>inVeh</span>
+          <img class="brand-mark" src="/inveh_logo.webp" alt="" />
         </router-link>
 
         <div class="header-actions">
@@ -231,20 +220,16 @@ button {
 }
 
 .brand-logo {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 3px;
-  line-height: 1;
-  color: var(--logo);
-  font-size: 15px;
-  font-weight: 700;
+  justify-content: center;
 }
 
 .brand-mark {
-  width: 46px;
-  height: 28px;
-  color: var(--sun);
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
 }
 
 .header-actions {

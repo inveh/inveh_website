@@ -49,8 +49,8 @@ const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`
         <h1>Light, shaped <em>by hand.</em></h1>
         <p>Pine wood and acrylic lamps that turn a room into a mood. For homes, hotels, restaurants and designers across Tamil Nadu and Kerala.</p>
         <div class="hero-actions">
-          <a class="btn" href="#collection">Explore the collection</a>
-          <router-link class="btn outline" to="/#contact">Start a project</router-link>
+          <router-link class="btn" to="/#collection">Explore the collection</router-link>
+          <router-link class="btn outline" to="/#projects">Start a project</router-link>
         </div>
       </div>
 
@@ -101,7 +101,6 @@ const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`
           <circle class="lamp-dot" cx="200" cy="470" r="3.5" fill="#f7c04a" />
           <text class="lamp-caption" x="200" y="494">{{ lampIsDimmed ? 'TAP TO LIGHT' : 'TAP TO DIM' }}</text>
         </svg>
-        <span class="lamp-hint">Tap to change the glow</span>
       </button>
     </section>
 
@@ -157,10 +156,13 @@ const formatPrice = (price: number) => `₹${price.toLocaleString('en-IN')}`
               <small>{{ category }}</small>
               <h3><button type="button" @click="goToProduct(product.model_num)">{{ product.model_name }}</button></h3>
               <div class="product-row">
-                <span v-if="product.model_price > 0">
-                  <del v-if="product.discount > 0">{{ formatPrice(product.model_price) }}</del>
-                  {{ formatPrice(product.model_price - (product.discount || 0)) }}
-                </span>
+                <div class="product-pricing">
+                  <small class="product-sku">SKU: {{ product.model_num }}</small>
+                  <span v-if="product.model_price > 0" class="product-price">
+                    <del v-if="product.discount > 0">{{ formatPrice(product.model_price) }}</del>
+                    {{ formatPrice(product.model_price - (product.discount || 0)) }}
+                  </span>
+                </div>
                 <button class="add-button" type="button" @click="addToCart(product)">Add</button>
               </div>
             </div>
@@ -315,28 +317,6 @@ section {
 .lamp-dot {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.lamp-hint {
-  position: absolute;
-  top: 57%;
-  left: calc(50% + min(100%, 420px) * .37);
-  color: var(--mute);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
-}
-
-.lamp-hint::before {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-bottom: 12px;
-  border-radius: 50%;
-  background: var(--sun);
-  content: "";
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -541,7 +521,21 @@ section {
   padding-top: 12px;
 }
 
-.product-row > span {
+.product-pricing {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-sku {
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .08em;
+}
+
+.product-price {
   color: var(--logo);
   font-weight: 600;
 }
@@ -669,10 +663,6 @@ section {
     text-align: center;
   }
 
-  .lamp-hint {
-    display: none;
-  }
-
   .stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -730,9 +720,7 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lamp-stage *,
-  .lamp-stage::before,
-  .lamp-hint::before {
+  .lamp-stage * {
     animation: none;
   }
 }

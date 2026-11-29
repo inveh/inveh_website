@@ -102,6 +102,7 @@ const submitEnquiry = () => {
 .contact-page {
   padding-top: 40px;
   padding-bottom: 80px;
+  scroll-margin-top: 16px;
 }
 
 .enquiry-layout {
@@ -261,6 +262,10 @@ const submitEnquiry = () => {
   .enquiry-layout {
     grid-template-columns: 1fr;
     gap: 30px;
+  }
+
+  .enquiry-form {
+    order: -1;
   }
 
   .contact-grid {
