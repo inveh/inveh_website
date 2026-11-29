@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Layout from './Layout.vue';
 import Home from './Home.vue';
 import ProductDetail from './ProductDetail.vue';
-import Contact from './Contact.vue';
 import seo from './data/seo_list.json';
 
 const scrollPositions = new Map();
@@ -14,6 +13,9 @@ const router = createRouter({
       return new Promise((resolve) => {
         setTimeout(() => resolve(savedPosition), 50);
       });
+    }
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' };
     }
     return new Promise((resolve) => {
       setTimeout(() => {
@@ -47,16 +49,11 @@ const router = createRouter({
         },
         {
           path: 'contact',
-          name: 'Contact',
-          component: Contact,
-          meta: {
-            title: 'Contact Us – Inveh Lighting Solutions | Udumalpet, Tamil Nadu',
-            description: 'Get in touch with Inveh Lighting Solutions. Reach us by email at info@inveh.in or call +91 94877 41183. Based in Udumalpet, Tamil Nadu, India.'
-          }
+          redirect: { name: 'Home', hash: '#contact' }
         },
         {
           path: 'Contact',
-          redirect: { name: 'Contact' },
+          redirect: { name: 'Home', hash: '#contact' },
         },
       ],
     },

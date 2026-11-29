@@ -128,13 +128,6 @@ function generateSitemap(products) {
     <priority>1.0</priority>
   </url>
 
-  <!-- Contact page -->
-  <url>
-    <loc>${SITE_URL}/contact/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <!-- Product pages -->
 `;
 
@@ -324,7 +317,7 @@ function main() {
 
   const homeBody = `
     <header>
-      <nav><a href="/">Home</a> | <a href="/contact/">Contact</a></nav>
+      <nav><a href="#collection">Collection</a> | <a href="#projects">Projects</a> | <a href="#contact">Contact</a></nav>
       <h1>INVEH – Handcrafted Wooden LED Lamps</h1>
     </header>
     <main>
@@ -332,13 +325,24 @@ function main() {
         <h2>About Us</h2>
         <p>Welcome to Inveh Lighting Solutions — where nature meets craftsmanship. Each piece in our collection is handcrafted from premium pine wood, engineered wood and acrylic using state-of-the-art techniques. We blend modern manufacturing with artisanal warmth to create lamps that don't just illuminate a room — they transform it.</p>
       </section>
-      <section>
-        <h2>${escapeHtml(SEO.serviceHeading)}</h2>
-        ${SEO.serviceParagraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('\n        ')}
-      </section>
-      <section>
+      <section id="collection">
         <h2>Our Lighting Collection</h2>
         ${homeBodyProductsList}
+      </section>
+      <section id="projects">
+        <h2>${escapeHtml(SEO.serviceHeading)}</h2>
+        <p>${escapeHtml(SEO.serviceIntro)}</p>
+        <div class="service-grid">
+          ${SEO.services.map((service, index) => `<article class="service-card"><i>${String(index + 1).padStart(2, '0')}</i><h3>${escapeHtml(service.title)}</h3><p>${escapeHtml(service.description)}</p></article>`).join('\n          ')}
+        </div>
+      </section>
+      <section id="contact">
+        <h2>Contact Inveh Lighting Solutions</h2>
+        <p>Feel free to contact us for your personalised lighting solutions.</p>
+        <p>Email: <a href="mailto:info@inveh.in">info@inveh.in</a></p>
+        <p>Phone: <a href="tel:+919487741183">+91 94877 41183</a></p>
+        <p>Inveh Lighting Solutions, 10A1, Poompugar Nagar, Dhali Road, Udumalpet - 642 154, Tamil Nadu, India.</p>
+        <p>GST: GSTIN 33JUHPK5441R1ZX | MSME: UDYAM-TN-28-0165965</p>
       </section>
     </main>
     <footer>
@@ -350,68 +354,7 @@ function main() {
   fs.writeFileSync(templatePath, homeHtml, 'utf8');
   console.log('Prerendered Home page: /index.html');
 
-  // 3. Prerender Contact page
-  const contactHead = `    <title>Contact Us – Inveh Lighting Solutions | Udumalpet, Tamil Nadu</title>
-    <meta name="description" content="Get in touch with Inveh Lighting Solutions. Reach us by email at info@inveh.in or call +91 94877 41183. Based in Udumalpet, Tamil Nadu, India.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="${SITE_URL}/contact/">
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="${SITE_URL}/contact/">
-    <meta property="og:site_name" content="Inveh Lighting Solutions">
-    <meta property="og:title" content="Contact Us – Inveh Lighting Solutions">
-    <meta property="og:description" content="Reach us by email at info@inveh.in or call +91 94877 41183. Based in Udumalpet, Tamil Nadu, India.">
-    <meta property="og:image" content="${SITE_URL}/inveh_logo.webp">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contact Us – Inveh Lighting Solutions">
-    <meta name="twitter:description" content="Get in touch with Inveh Lighting Solutions. Based in Udumalpet, Tamil Nadu, India.">
-    <meta name="twitter:image" content="${SITE_URL}/inveh_logo.webp">`;
-
-  const contactBody = `
-    <header>
-      <nav><a href="/">Home</a> | <a href="/contact/">Contact</a></nav>
-      <h1>Contact Us - Inveh Lighting Solutions</h1>
-    </header>
-    <main>
-      <section>
-        <p>We are passionate engineers from a small town in India with a Glocalization idea, working to address the gap between the technology and comfort.</p>
-        <p>In 2023, it all started as a hobby project, slowly acquiring wings to fly as a small manufacturing unit catering the demands.</p>
-        <p>In the products page, you shall see the list of products which we already supply the market.</p>
-        <p>Feel free to contact us for your personalized Lighting Solutions.</p>
-        <p>Happy Lighting!</p>
-      </section>
-      <section>
-        <h2>Reach us at:</h2>
-        <p>Email: <a href="mailto:info@inveh.in">info@inveh.in</a></p>
-        <p>Phone: +91 94877 41183</p>
-      </section>
-      <section>
-        <h2>Legal Registration Details</h2>
-        <p>GST: GSTIN 33JUHPK5441R1ZX</p>
-        <p>MSME: UDYAM-TN-28-0165965</p>
-        <p>Subject to Udumalpet Jurisdiction</p>
-      </section>
-      <section>
-        <h2>Visit Us</h2>
-        <p>Inveh Lighting Solutions, 10A1, Poompugar nagar, Dhali road, Udumalpet - 642 154, Tamilnadu, India.</p>
-      </section>
-    </main>
-    <footer>
-      <p>&copy; 2026 Inveh Lighting. All Rights Reserved.</p>
-      <p><a href="/privacy_policy.txt">Privacy Policy</a></p>
-    </footer>`;
-
-  const contactHtml = generateHtmlPage(template, contactHead, contactBody);
-  const contactDest = path.join(DIST_DIR, 'contact/index.html');
-  ensureDirectoryExists(contactDest);
-  fs.writeFileSync(contactDest, contactHtml, 'utf8');
-  fs.writeFileSync(path.join(DIST_DIR, 'contact.html'), contactHtml, 'utf8');
-  console.log('Prerendered Contact page: /contact/index.html');
-
-  // 4. Prerender each Product Detail page
+  // 3. Prerender each Product Detail page
   products.forEach(p => {
     const sellingPrice = p.model_price - p.discount;
     const priceText = p.model_price > 0 

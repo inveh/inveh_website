@@ -19,8 +19,7 @@ const closeCart = () => {
 
 const getItemTotal = (item: CartItem) => {
   if (!item.model_price || item.model_price <= 0) return 'N/A';
-  const price = item.model_price - (item.discount || 0);
-  return `Rs. ${price * item.quantity}`;
+  return `₹${((item.model_price - (item.discount || 0)) * item.quantity).toLocaleString('en-IN')}`;
 };
 
 const proceedToCheckout = () => {
@@ -35,51 +34,38 @@ const handleClearAll = () => {
 
 const submitOrderViaWhatsApp = () => {
   if (!userName.value) {
-    alert("Please enter your name to submit the order.");
+    alert('Please enter your name to submit the order.');
     return;
   }
   if (!userEmail.value && !userPhone.value) {
-    alert("Please provide at least one contact method (Email or Phone).");
+    alert('Please provide at least one contact method (Email or Phone).');
     return;
   }
 
   let grandTotal = 0;
   let grandTotalQty = 0;
-
   const itemsDetails = cart.map((item) => {
     const finalPrice = item.model_price > 0 ? item.model_price - (item.discount || 0) : 0;
     const lineTotal = finalPrice * item.quantity;
     grandTotal += lineTotal;
     grandTotalQty += item.quantity;
-    
+
     const priceText = item.model_price > 0 && finalPrice > 0 ? `Rs. ${finalPrice}` : 'N/A';
     const totalText = item.model_price > 0 && finalPrice > 0 ? `Rs. ${lineTotal}` : 'N/A';
-    
     return `• *${item.model_name}*\n  SKU: ${item.model_num}\n  Qty: ${item.quantity} | Price: ${priceText} | Total: ${totalText}`;
   }).join('\n\n');
 
-  // Build the elegant WhatsApp message
   let message = `*INVEH LIGHTING SOLUTIONS - NEW ORDER REQUEST*\n\n`;
   message += `*Customer Details:*\n`;
   message += `• *Name:* ${userName.value}\n`;
-  if (userEmail.value) {
-    message += `• *Email:* ${userEmail.value}\n`;
-  }
-  if (userPhone.value) {
-    message += `• *Phone:* ${userPhone.value}\n`;
-  }
+  if (userEmail.value) message += `• *Email:* ${userEmail.value}\n`;
+  if (userPhone.value) message += `• *Phone:* ${userPhone.value}\n`;
   message += `\n*Order Items:*\n${itemsDetails}\n\n`;
   message += `*Total Quantity:* ${grandTotalQty}\n`;
   message += `*Grand Total:* Rs. ${grandTotal}\n\n`;
-  message += `Please confirm my order. Thank you!`;
+  message += 'Please confirm my order. Thank you!';
 
-  const encodedText = encodeURIComponent(message);
-  const whatsappUrl = `https://wa.me/919487741183?text=${encodedText}`;
-
-  // Open WhatsApp in a new tab
-  window.open(whatsappUrl, '_blank');
-
-  // Clear cart and close drawer
+  window.open(`https://wa.me/919487741183?text=${encodeURIComponent(message)}`, '_blank');
   clearCart();
   closeCart();
 };
@@ -87,71 +73,67 @@ const submitOrderViaWhatsApp = () => {
 
 <template>
   <div class="cart-overlay" :class="{ open: isCartOpen }" @click="closeCart"></div>
-  <div class="cart-drawer" :class="{ open: isCartOpen }">
-    <div class="cart-header">
-      <h2>Your Cart</h2>
-      <button class="close-btn" @click="closeCart">&times;</button>
-    </div>
-    
+  <aside class="cart-drawer" :class="{ open: isCartOpen }" aria-label="Shopping cart" :aria-hidden="!isCartOpen">
+    <header class="cart-header">
+      <h2>Your cart</h2>
+      <button class="close-btn" type="button" aria-label="Close cart" @click="closeCart">×</button>
+    </header>
+
     <div class="cart-items" v-if="cart.length > 0 && !showUserForm">
-      <div class="cart-item" v-for="(item, idx) in cart" :key="idx">
+      <div class="cart-item" v-for="item in cart" :key="item.model_num">
         <div class="item-info">
-          <h4>{{ item.model_name }}</h4>
+          <h3>{{ item.model_name }}</h3>
           <p>SKU: {{ item.model_num }}</p>
         </div>
         <div class="item-meta">
           <span class="item-quantity">Qty: {{ item.quantity }}</span>
           <div class="drawer-price-info">
-            <span v-if="item.discount > 0 && item.model_price > 0" class="original-price">Rs. {{ item.model_price }}</span>
+            <del v-if="item.discount > 0 && item.model_price > 0">₹{{ item.model_price.toLocaleString('en-IN') }}</del>
             <span class="item-price">{{ getItemTotal(item) }}</span>
           </div>
         </div>
       </div>
     </div>
-    
+
     <div class="cart-items form-container" v-else-if="cart.length > 0 && showUserForm">
       <h3 class="form-title">Contact Details</h3>
-      <p class="form-desc">Please provide your Name and at least one contact method (Email or Phone) to submit your order via WhatsApp.</p>
-      
+      <p class="form-desc">Please provide your name and at least one contact method (email or phone) to submit your order via WhatsApp.</p>
+
       <div class="form-group">
-        <label>Name *</label>
-        <input type="text" v-model="userName" placeholder="Your Name" required />
+        <label for="customer-name">Name *</label>
+        <input id="customer-name" v-model="userName" type="text" placeholder="Your name" required />
       </div>
       <div class="form-group">
-        <label>Email * (or Phone)</label>
-        <input type="email" v-model="userEmail" placeholder="Your Email" />
+        <label for="customer-email">Email (or phone)</label>
+        <input id="customer-email" v-model="userEmail" type="email" placeholder="Your email" />
       </div>
       <div class="form-group">
-        <label>Phone Number * (or Email)</label>
-        <input type="tel" v-model="userPhone" placeholder="Your Phone Number" />
+        <label for="customer-phone">Phone number (or email)</label>
+        <input id="customer-phone" v-model="userPhone" type="tel" placeholder="Your phone number" />
       </div>
     </div>
-    <div class="empty-cart-msg" v-else>
-      Your cart is currently empty.
-    </div>
-    
-    <div class="cart-footer" v-if="cart.length > 0">
-      <button class="checkout-btn" v-if="!showUserForm" @click="proceedToCheckout">Proceed to Checkout</button>
-      <button class="checkout-btn" v-else @click="submitOrderViaWhatsApp">Submit Order via WhatsApp</button>
-      <button class="clear-btn" v-if="!showUserForm" @click="handleClearAll">Clear All</button>
-    </div>
-  </div>
+
+    <div class="empty-cart-msg" v-else>Your cart is currently empty.</div>
+
+    <footer class="cart-footer" v-if="cart.length > 0">
+      <button class="checkout-btn" type="button" v-if="!showUserForm" @click="proceedToCheckout">Proceed to checkout</button>
+      <button class="checkout-btn" type="button" v-else @click="submitOrderViaWhatsApp">Submit order via WhatsApp</button>
+      <button class="clear-btn" type="button" v-if="!showUserForm" @click="handleClearAll">Clear all</button>
+    </footer>
+  </aside>
 </template>
 
 <style scoped>
-/* Cart Drawer */
 .cart-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 2000;
+  z-index: 30;
+  inset: 0;
+  background: rgb(0 0 0 / 40%);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity .3s;
 }
+
 .cart-overlay.open {
   opacity: 1;
   pointer-events: auto;
@@ -159,162 +141,172 @@ const submitOrderViaWhatsApp = () => {
 
 .cart-drawer {
   position: fixed;
-  top: 0;
-  right: -400px;
-  width: 400px;
-  height: 100vh;
-  background: #fff;
-  z-index: 2001;
-  box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+  z-index: 31;
+  inset: 0 0 0 auto;
   display: flex;
+  width: min(400px, 100%);
   flex-direction: column;
-  transition: right 0.3s ease;
-  max-width: 100vw;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) 22px calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  box-shadow: -2px 0 22px rgb(0 0 0 / 12%);
+  transform: translateX(100%);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
 }
+
 .cart-drawer.open {
-  right: 0;
+  transform: none;
 }
 
 .cart-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
-  border-bottom: 1px solid #eaeaea;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
 }
+
 .cart-header h2 {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 30px;
 }
+
 .close-btn {
-  background: none;
-  border: none;
-  font-size: 2rem;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font-size: 28px;
   line-height: 1;
-  cursor: pointer;
-  color: #333;
 }
 
 .cart-items {
   flex: 1;
-  overflow-y: auto;
-  padding: 20px;
+  margin: 16px 0;
+  overflow: auto;
 }
+
 .cart-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #f2f2f2;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
 }
-.item-info h4 {
-  margin: 0 0 5px 0;
-  font-weight: 500;
-  font-size: 1rem;
+
+.item-info h3 {
+  margin: 0 0 4px;
+  font: 500 18px/1.2 var(--serif);
 }
+
 .item-info p {
   margin: 0;
-  font-size: 0.85rem;
-  color: #666;
+  color: var(--mute);
+  font-size: 12px;
 }
+
 .item-meta {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
 }
+
 .item-quantity {
-  font-weight: 500;
+  color: var(--mute);
+  white-space: nowrap;
 }
+
 .drawer-price-info {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  white-space: nowrap;
 }
-.original-price {
-  text-decoration: line-through;
-  color: #999;
-  font-size: 0.85em;
+
+.drawer-price-info del {
+  color: var(--mute);
+  font-size: 11px;
 }
+
 .item-price {
+  color: var(--logo);
   font-weight: 600;
-  color: #1a1a1a;
 }
+
 .empty-cart-msg {
-  padding: 20px;
-  color: #666;
+  margin-top: 40px;
+  color: var(--mute);
   text-align: center;
-  margin-top: 2rem;
 }
 
 .cart-footer {
-  padding: 20px;
-  border-top: 1px solid #eaeaea;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
-.checkout-btn {
+
+.checkout-btn,
+.clear-btn {
   width: 100%;
-  background: #1a1a1a;
-  color: #fff;
-  border: none;
-  padding: 15px;
-  font-size: 1rem;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  padding: 13px 18px;
+  border: 1px solid var(--ac);
+  border-radius: 99px;
+  background: var(--ac);
+  color: var(--acink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: .2s;
 }
+
 .checkout-btn:hover {
-  background: #333;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgb(0 0 0 / 45%);
 }
 
 .clear-btn {
-  width: 100%;
-  background: #f2f2f2;
-  color: #1a1a1a;
-  border: 1px solid #ddd;
-  padding: 15px;
-  font-size: 1rem;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   margin-top: 10px;
-}
-.clear-btn:hover {
-  background: #e8e8e8;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
 }
 
-.form-container {
-  padding: 20px;
+.clear-btn:hover {
+  border-color: var(--ink);
 }
+
 .form-title {
   margin: 0 0 5px;
-  font-weight: 500;
-  font-size: 1.1rem;
+  font: 500 28px/1.2 var(--serif);
 }
+
 .form-desc {
   margin: 0 0 20px;
-  font-size: 0.85rem;
-  color: #666;
+  color: var(--mute);
+  font-size: 13px;
 }
+
 .form-group {
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
+
 .form-group label {
   display: block;
-  font-size: 0.85rem;
   margin-bottom: 5px;
-  color: #1a1a1a;
-  font-weight: 500;
+  color: var(--mute);
+  font-size: 12px;
 }
+
 .form-group input {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  font-family: inherit;
-  font-size: 0.9rem;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
 }
+
 .form-group input:focus {
-  outline: none;
-  border-color: #1a1a1a;
+  outline: 2px solid var(--wood);
+  outline-offset: 1px;
 }
 </style>

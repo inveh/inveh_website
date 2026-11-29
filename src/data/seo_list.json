@@ -13,10 +13,25 @@
     "lighting solutions Udumalpet",
     "Inveh Lighting Solutions"
   ],
-  "serviceHeading": "Interior Lighting and Custom Solutions",
-  "serviceParagraphs": [
-    "We create practical and distinctive lighting for homes, hotels, restaurants, offices and retail spaces. Our interior lighting services include handcrafted wooden pendant lamps, wall sconces, tube lights, table lamps and custom lighting concepts for new interiors and renovation projects.",
-    "Inveh also works with interior decorators, architects, builders and hospitality teams on hotel lighting, restaurant lighting, personalised nameboards and custom wooden signage. Based in Udumalpet, Tamil Nadu, we serve customers and project partners across Tamil Nadu and Kerala."
+  "serviceHeading": "Lighting for spaces",
+  "serviceIntro": "We work with decorators, architects, builders and hospitality teams.",
+  "services": [
+    {
+      "title": "Hotels & Resorts",
+      "description": "Bespoke pendants and sconces that give every room a signature glow."
+    },
+    {
+      "title": "Restaurants & Cafes",
+      "description": "Warm ambient lighting built to flatter the table and the mood."
+    },
+    {
+      "title": "Homes & Offices",
+      "description": "Pendants, table lamps and tube lights in natural wood finishes."
+    },
+    {
+      "title": "Nameboards & Gifts",
+      "description": "Custom wooden signage, calendars and keychains with your branding."
+    }
   ],
   "areasServed": ["Tamil Nadu", "Kerala"],
   "knowsAbout": ["Interior lighting", "Hotel lighting", "Custom nameboards", "Wooden lamps"],

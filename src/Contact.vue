@@ -1,154 +1,276 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const name = ref('')
+const phone = ref('')
+const projectType = ref('Home')
+const projectDetails = ref('')
+
+const submitEnquiry = () => {
+  const message = [
+    '*INVEH LIGHTING SOLUTIONS - NEW ENQUIRY*',
+    '',
+    `*Name:* ${name.value}`,
+    `*Phone:* ${phone.value}`,
+    `*Project type:* ${projectType.value}`,
+    `*Project details:* ${projectDetails.value || 'Not provided'}`
+  ].join('\n')
+
+  window.open(
+    `https://wa.me/919487741183?text=${encodeURIComponent(message)}`,
+    '_blank',
+    'noopener,noreferrer'
+  )
+}
+</script>
+
 <template>
-  <div class="contact-header">
-    <h1 class="page-title">Contact Us</h1>
-    <div class="header-rule"></div>
-  </div>
+  <section id="contact" class="contact-page wrap">
+    <div class="enquiry-layout">
+      <header class="contact-heading">
+        <h1>Tell us about<br>your space.</h1>
+        <p>Share a few details and we will reply on WhatsApp with ideas and a quote.</p>
+        <p class="service-area">Udumalpet, Tamil Nadu<br>Serving Tamil Nadu & Kerala</p>
+      </header>
 
-  <div class="description_style">
-    <p>We are passionate engineers from a small town in India with a Glocalization idea, working to address the gap between the technology and comfort.</p>
-    <p>In 2023, it all started as a hobby project, slowly acquiring wings to fly as a small manufacturing unit catering the demands.</p>
-    <p>In the products page, you shall see the list of products which we already supply the market.</p>
-    <p>Feel free to contact us for your personalized Lighting Solutions.</p>
-    <p class="signature">Happy Lighting!</p>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>Legal Registration Details</h3>
-      <p>GST: GSTIN 33JUHPK5441R1ZX</p>
-      <p>MSME: UDYAM-TN-28-0165965</p>
-      <p>Subject to Udumalpet Jurisdiction</p>
+      <form class="enquiry-form" @submit.prevent="submitEnquiry">
+        <input v-model="name" name="name" type="text" placeholder="Your name" aria-label="Your name" autocomplete="name" required />
+        <input v-model="phone" name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" inputmode="tel" required />
+        <select v-model="projectType" name="projectType" aria-label="Project type">
+          <option>Home</option>
+          <option>Hotel / Resort</option>
+          <option>Restaurant / Cafe</option>
+          <option>Interior decorator / Architect</option>
+          <option>Nameboard / Custom order</option>
+        </select>
+        <textarea v-model="projectDetails" name="message" rows="4" placeholder="Describe your project" aria-label="Describe your project"></textarea>
+        <button class="enquiry-submit" type="submit">Send enquiry via WhatsApp</button>
+      </form>
     </div>
 
-    <div class="info-card center-align">
-      <h3>Reach us at:</h3>
-      <p>✉ <a href="mailto:info@inveh.in">info@inveh.in</a></p>
-      <p>☎ +91 94877 41183</p>
+    <div class="contact-grid">
+      <section class="contact-card">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" /></svg>
+        </span>
+        <h2>Reach us at</h2>
+        <a href="mailto:info@inveh.in">info@inveh.in</a>
+        <a href="tel:+919487741183">+91 94877 41183</a>
+      </section>
+
+      <section class="contact-card">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+        </span>
+        <h2>Visit us at</h2>
+        <p>Inveh Lighting Solutions,<br>10A1, Poompugar Nagar, Dhali Road,<br>Udumalpet - 642 154,<br>Tamil Nadu, India.</p>
+        <a
+          class="map-link"
+          href="https://www.google.com/maps/search/?api=1&query=Inveh+Lighting+Solutions%2C+10A1+Poompugar+Nagar%2C+Dhali+Road%2C+Udumalpet+642154"
+          target="_blank"
+          rel="noopener"
+        >
+          View on Google Maps
+        </a>
+      </section>
+
+      <section class="contact-card">
+        <span class="contact-icon registration-icon" aria-hidden="true">01</span>
+        <h2>Legal Registration Details</h2>
+        <p>GST: GSTIN 33JUHPK5441R1ZX</p>
+        <p>MSME: UDYAM-TN-28-0165965</p>
+        <p>Subject to Udumalpet Jurisdiction</p>
+      </section>
     </div>
 
-    <div class="info-card right-align">
-      <h3>Visit us at:</h3>
-      <p>Inveh Lighting Solutions,</p>
-      <p>10A1, Poompugar nagar, Dhali road,</p>
-      <p>Udumalpet - 642 154,</p>
-      <p>Tamilnadu, India.</p>
+    <div class="map-widget">
+      <iframe
+        title="Inveh Lighting Solutions Location"
+        src="https://www.google.com/maps?q=Inveh%20Lighting%20Solutions%2C%20Udumalpet%2C%20Tamil%20Nadu%2C%20India&output=embed"
+        width="350"
+        height="350"
+        style="border: 0"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
     </div>
-  </div>
-
-  <div class="map-widget">
-    <iframe
-      title="Inveh Lighting Solutions Location"
-      src="https://www.google.com/maps?q=Inveh%20Lighting%20Solutions%2C%20Udumalpet%2C%20Tamil%20Nadu%2C%20India&output=embed"
-      width="350"
-      height="350"
-      style="border:0;"
-      allowfullscreen
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
+  </section>
 </template>
 
-
 <style scoped>
-* {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+.contact-page {
+  padding-top: 40px;
+  padding-bottom: 80px;
 }
 
-.contact-header {
-  text-align: center;
-  margin-top: 3rem;
-  margin-bottom: 2rem;
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 56px;
+  margin-bottom: 48px;
 }
 
-.page-title {
-  font-size: 1.8rem;
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #02163b;
-  margin: 0 0 0.75rem 0;
+.contact-heading {
+  padding-top: 4px;
 }
 
-.header-rule {
-  width: 60px;
-  height: 2px;
-  background-color: #fec955;
-  margin: 0 auto;
-  border-radius: 2px;
+.contact-heading h1 {
+  font-size: clamp(34px, 5vw, 56px);
 }
 
-.description_style {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 1rem 2rem 2rem 2rem;
+.contact-heading p {
+  max-width: 520px;
+  margin: 18px 0 0;
+  color: var(--mute);
 }
 
-.description_style p {
-  font-size: 1rem;
-  line-height: 1.8;
-  color: #444;
-  margin: 0 0 1.25rem 0;
+.contact-heading .service-area {
+  margin-top: 24px;
 }
 
-.signature {
+.enquiry-form {
+  display: grid;
+  gap: 14px;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+.enquiry-form textarea {
+  resize: vertical;
+}
+
+.enquiry-form input:focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus {
+  outline: 2px solid var(--wood);
+  outline-offset: 1px;
+}
+
+.enquiry-submit {
+  padding: 14px 24px;
+  border: 1px solid var(--ac);
+  border-radius: 99px;
+  background: var(--ac);
+  color: var(--acink);
+  font-size: 15px;
   font-weight: 500;
-  color: #02163b;
-  margin-top: 1.5rem;
+  transition: transform .25s, box-shadow .25s;
 }
 
-.info-grid {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 2rem;
-  max-width: 1500px;
-  margin: 3rem auto;
-  padding: 0 2rem;
+.enquiry-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 40%);
 }
 
-.info-card {
-  flex: 1 1 280px;
-  text-align: left;
-  line-height: 1.5;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
-.info-card.right-align {
-  text-align: right;
+.contact-card {
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
 }
 
-.info-card.center-align {
-  text-align: center;
+.contact-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--bg2);
+  color: var(--logo);
 }
 
-.info-card h3 {
-  margin-bottom: 1rem;
-  color: #333;
+.contact-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.info-card p {
-  margin: 0.5rem 0;
-  color: #555;
+.registration-icon {
+  color: var(--wood2);
+  font: italic 500 24px/1 var(--serif);
+}
+
+.contact-card h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+
+.contact-card p,
+.contact-card a {
   display: block;
+  margin: 0 0 8px;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-.info-card a {
-  color: #0A66C2;
-  text-decoration: none;
+.contact-card a:hover {
+  color: var(--wood2);
 }
 
-.info-card a:hover {
-  text-decoration: underline;
+.contact-card .map-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 8px 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
 }
 
 .map-widget {
-  max-width: 350px;
-  margin: 0 auto 2rem auto;
+  width: min(100%, 720px);
+  height: 350px;
+  margin: 32px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg2);
 }
 
 .map-widget iframe {
   display: block;
-  margin: 0 auto;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 820px) {
+  .enquiry-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .contact-page {
+    padding-top: 28px;
+  }
 }
 </style>
