@@ -8,13 +8,6 @@
     <priority>1.0</priority>
   </url>
 
-  <!-- Contact page -->
-  <url>
-    <loc>https://www.inveh.in/contact/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <!-- Product pages -->
   <url>
     <loc>https://www.inveh.in/product/INB001/</loc>
