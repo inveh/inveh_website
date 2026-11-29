@@ -10,6 +10,10 @@ const openCart = () => {
   isCartOpen.value = true;
 };
 
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
 const updateScrollState = () => {
   isScrolled.value = window.scrollY > 24;
 };
@@ -65,7 +69,7 @@ onUnmounted(() => {
     </footer>
 
     <nav class="mobile-nav" aria-label="Quick navigation">
-      <router-link to="/" aria-label="Home">
+      <router-link to="/#top" aria-label="Home" @click="scrollToTop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z" /></svg>
         <span>Home</span>
       </router-link>
