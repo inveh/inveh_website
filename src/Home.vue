@@ -710,6 +710,7 @@ section {
 }
 
 .contact-heading h1 {
+  margin: 0;
   font-size: clamp(34px, 5vw, 56px);
 }
 
@@ -884,6 +885,12 @@ section {
     align-items: flex-start;
   }
 
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
   .enquiry-layout {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -893,12 +900,6 @@ section {
     order: -1;
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 720px) {
   section {
     padding: 64px 0;
   }
