@@ -18,6 +18,10 @@ const router = createRouter({
       if (to.hash === '#top') {
         return { top: 0, behavior: 'smooth' };
       }
+      if (to.hash === '#collection') {
+        const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 76;
+        return { el: '#collection-categories', top: headerBottom, behavior: 'smooth' };
+      }
       return to.hash === '#contact'
         ? { el: to.hash, top: 75, behavior: 'smooth' }
         : { el: to.hash, behavior: 'smooth' };
