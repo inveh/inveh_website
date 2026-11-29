@@ -15,8 +15,11 @@ const router = createRouter({
       });
     }
     if (to.hash) {
+      if (to.hash === '#top') {
+        return { top: 0, behavior: 'smooth' };
+      }
       return to.hash === '#contact'
-        ? { el: to.hash, top: 100, behavior: 'smooth' }
+        ? { el: to.hash, top: 75, behavior: 'smooth' }
         : { el: to.hash, behavior: 'smooth' };
     }
     return new Promise((resolve) => {
