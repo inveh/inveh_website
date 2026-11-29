@@ -45,7 +45,12 @@ export const isCartOpen = ref(false);
 
 const saveCartStore = () => {
   if (typeof window !== 'undefined') {
-    window.localStorage.setItem('inveh_cart', JSON.stringify(cart));
+    try {
+      window.localStorage.setItem('inveh_cart', JSON.stringify(cart));
+    } catch (error) {
+      console.error('Unable to save the cart to local storage.', error);
+      window.alert('Your cart could not be saved on this device. Changes may be lost if you reload or close the page.');
+    }
   }
 };
 

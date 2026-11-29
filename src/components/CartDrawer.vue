@@ -65,7 +65,12 @@ const submitOrderViaWhatsApp = () => {
   message += `*Grand Total:* Rs. ${grandTotal}\n\n`;
   message += 'Please confirm my order. Thank you!';
 
-  window.open(`https://wa.me/919487741183?text=${encodeURIComponent(message)}`, '_blank');
+  const whatsappWindow = window.open(`https://wa.me/919487741183?text=${encodeURIComponent(message)}`, '_blank');
+  if (!whatsappWindow) {
+    alert('Could not open WhatsApp. Please allow pop-ups for this site and try again. Your cart has not been cleared.');
+    return;
+  }
+
   clearCart();
   closeCart();
 };
@@ -73,7 +78,7 @@ const submitOrderViaWhatsApp = () => {
 
 <template>
   <div class="cart-overlay" :class="{ open: isCartOpen }" @click="closeCart"></div>
-  <aside class="cart-drawer" :class="{ open: isCartOpen }" aria-label="Shopping cart" :aria-hidden="!isCartOpen">
+  <aside class="cart-drawer" :class="{ open: isCartOpen }" aria-label="Shopping cart" :aria-hidden="!isCartOpen" :inert="!isCartOpen">
     <header class="cart-header">
       <h2>Your cart</h2>
       <button class="close-btn" type="button" aria-label="Close cart" @click="closeCart">×</button>
