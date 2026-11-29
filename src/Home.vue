@@ -146,7 +146,8 @@ const submitEnquiry = () => {
           <p>A selection from our range of handcrafted lamps.</p>
         </div>
 
-        <div id="collection-categories" class="category-chips" aria-label="Filter products by category">
+        <div id="collection-categories-anchor" aria-hidden="true"></div>
+        <div class="category-chips" aria-label="Filter products by category">
           <button
             v-for="category in categories"
             :key="category"
@@ -513,6 +514,7 @@ section {
 }
 
 .category-chip {
+  flex: 0 0 auto;
   padding: 8px 18px;
   border: 1px solid var(--line);
   border-radius: 99px;
