@@ -26,6 +26,19 @@ const filteredProducts = computed(() => selectedCategory.value === 'All'
   ? catalog.value
   : catalog.value.filter(item => item.category === selectedCategory.value))
 
+const selectCategory = (category: string) => {
+  selectedCategory.value = category
+
+  const anchor = document.getElementById('collection-categories-anchor')
+  if (!anchor) return
+
+  const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 76
+  window.scrollTo({
+    top: window.scrollY + anchor.getBoundingClientRect().top - headerBottom,
+    behavior: 'smooth'
+  })
+}
+
 const goToProduct = (sku: string) => {
   router.push({ name: 'Product', params: { id: sku } })
 }
@@ -155,7 +168,7 @@ const submitEnquiry = () => {
             class="category-chip"
             :class="{ active: selectedCategory === category }"
             :aria-pressed="selectedCategory === category"
-            @click="selectedCategory = category"
+            @click="selectCategory(category)"
           >
             {{ category }}
           </button>
